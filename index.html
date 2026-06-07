@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Orleans French Quarter Audio Walk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+      --color-bg:#f6f2ea; --color-surface:#fbf8f2; --color-surface-2:#fffdf9; --color-border:#dad2c6; --color-text:#221d17; --color-text-muted:#675e53; --color-primary:#0e6b68; --color-primary-hover:#0a5653; --color-accent:#8f4e1e; --color-text-inverse:#fffaf4;
+      --radius-md:.75rem; --radius-lg:1rem; --radius-full:9999px; --shadow-md:0 10px 30px rgba(34,29,23,.08); --shadow-lg:0 18px 48px rgba(34,29,23,.12);
+      --font-display:'Cormorant Garamond', Georgia, serif; --font-body:'Inter', sans-serif;
+    }
+    [data-theme="dark"] { --color-bg:#171411; --color-surface:#1f1b17; --color-surface-2:#26211c; --color-border:#3d342c; --color-text:#efe6da; --color-text-muted:#b0a291; --color-primary:#58a7a4; --color-primary-hover:#74bbb8; --color-accent:#d39a5f; --color-text-inverse:#171411; --shadow-md:0 10px 30px rgba(0,0,0,.25); --shadow-lg:0 18px 48px rgba(0,0,0,.35); }
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)} img{display:block;max-width:100%;height:auto;border-radius:calc(var(--radius-lg) - 4px)} a{color:inherit} button{font:inherit;cursor:pointer;border:none} 
+    .skip{position:absolute;left:-9999px;top:0}.skip:focus{left:1rem;top:1rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.75rem 1rem;border-radius:var(--radius-md);z-index:10}
+    .container{width:min(1100px, calc(100% - 2rem));margin:auto}
+    header{position:sticky;top:0;z-index:9;background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--color-border)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) 0;gap:var(--space-4)}
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+    .logo{width:38px;height:38px;border:1px solid var(--color-border);border-radius:50%;display:grid;place-items:center;background:var(--color-surface)}
+    .logo svg{width:22px;height:22px}
+    .brand strong{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1}
+    .brand span{display:block;font-size:var(--text-xs);color:var(--color-text-muted);letter-spacing:.08em;text-transform:uppercase}
+    .nav-actions{display:flex;gap:.75rem;align-items:center}
+    .pill{padding:.7rem 1rem;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid var(--color-border);text-decoration:none}
+    .theme-toggle{width:44px;height:44px;border-radius:50%;background:var(--color-surface);border:1px solid var(--color-border);color:var(--color-text)}
+    .hero{padding:var(--space-12) 0 var(--space-8)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-8);align-items:center}
+    h1,h2,h3{font-family:var(--font-display);line-height:1.02;font-weight:600}
+    h1{font-size:var(--text-2xl);max-width:12ch}
+    h2{font-size:var(--text-xl);margin-bottom:var(--space-4)} h3{font-size:1.65rem;margin-bottom:.35rem}
+    .eyebrow{font-size:var(--text-xs);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-3);font-weight:700}
+    .lede{max-width:58ch;color:var(--color-text-muted);margin:var(--space-4) 0 var(--space-6)}
+    .hero-card,.info-card,.stop,.player{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+    .hero-card{padding:var(--space-6)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-5)}
+    .stat{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+    .stat b{display:block;font-size:1.2rem}
+    .controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--space-5)}
+    .btn{padding:.9rem 1.15rem;border-radius:var(--radius-full);display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)} .btn-primary:hover{background:var(--color-primary-hover)} .btn-secondary{background:var(--color-surface-2);border:1px solid var(--color-border)}
+    main section{padding:var(--space-8) 0}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)} .info-card{padding:var(--space-5)}
+    .tour-list{display:grid;gap:var(--space-5)}
+    .stop{display:grid;grid-template-columns:220px 1fr;gap:var(--space-5);padding:var(--space-5);scroll-margin-top:6rem}
+    .stop figure{display:flex;flex-direction:column;gap:.5rem}.stop figcaption{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}.tag{font-size:var(--text-xs);padding:.32rem .65rem;border-radius:var(--radius-full);background:var(--color-surface-2);border:1px solid var(--color-border);color:var(--color-text-muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--space-4)}
+    .tiny{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .player{position:sticky;bottom:1rem;padding:var(--space-4);display:grid;grid-template-columns:1fr auto;gap:var(--space-4);align-items:center;margin-top:var(--space-8)}
+    .player-controls{display:flex;gap:.75rem;flex-wrap:wrap}.player button,.select{padding:.8rem 1rem;border-radius:var(--radius-full);background:var(--color-surface-2);border:1px solid var(--color-border);color:var(--color-text)}
+    .routebox{padding:var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+    footer{padding:var(--space-10) 0 var(--space-12);color:var(--color-text-muted)}
+    @media (max-width: 900px){.hero-grid,.stop,.info-grid,.player{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.player{position:static}}
+    @media (max-width: 640px){.nav{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}.container{width:min(100% - 1rem,1100px)}h1{max-width:100%}.stop{padding:var(--space-4)}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 5-3.2 8-8 10-4.8-2-8-5-8-10V6l8-4Z"/><path d="M8 13c1.2-2.2 2.5-3.5 4-4 1.1-.4 2.6-.4 4 0-1.2 1.9-2.7 3.3-4 4-1.2.6-2.5.8-4 0Z"/></svg>
+        </span>
+        <span><strong>French Quarter Walk</strong><span>Self-guided audio tour</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="pill" href="#stops">Stops</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Free, self-paced route</div>
+          <h1>Walk the French Quarter with stories in your ear.</h1>
+          <p class="lede">This route starts near Café du Monde and Jackson Square, covers core French Quarter landmarks, and is paced for about 90 to 120 minutes with pauses for coffee, photos, and courtyards. The city’s official tourism site also highlights a self-guided French Quarter walk featuring places like the French Market, the Old Ursuline Convent, Lafitte’s Blacksmith Shop Bar, and the Historic Voodoo Museum.</p>
+          <div class="controls">
+            <a class="btn btn-primary" href="#player">Play full tour</a>
+            <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/Cafe+du+Monde,+800+Decatur+St,+New+Orleans,+LA+70116/Lafitte's+Blacksmith+Shop+Bar,+941+Bourbon+St,+New+Orleans,+LA+70116">Open route map</a>
+          </div>
+        </div>
+        <article class="hero-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Jackson_Square_New_Orleans.JPG" alt="Jackson Square with St. Louis Cathedral in New Orleans" width="1200" height="900" loading="eager">
+          <div class="stats">
+            <div class="stat"><span class="tiny">Distance</span><b>~1 mile</b></div>
+            <div class="stat"><span class="tiny">Time</span><b>90–120 min</b></div>
+            <div class="stat"><span class="tiny">Start</span><b>Decatur St.</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container info-grid">
+        <article class="info-card">
+          <h3>Best timing</h3>
+          <p>Early morning is best for cooler weather and fewer crowds, and several self-guided French Quarter guides recommend that timing for comfort.</p>
+        </article>
+        <article class="info-card">
+          <h3>Safety</h3>
+          <p>Stick to well-lit busy streets, avoid walking alone on unlit streets at night, watch your phone, and consider rideshare if you are out late or intoxicated.</p>
+        </article>
+        <article class="info-card">
+          <h3>What to bring</h3>
+          <p>Wear comfortable shoes for uneven sidewalks, carry water, and bring earbuds if you want a more immersive audio walk.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="stops">
+      <div class="container">
+        <div class="eyebrow">10 stops</div>
+        <h2>Route and narration</h2>
+        <div class="tour-list">
+          <article class="stop" id="stop-1" data-title="Stop 1: Café du Monde and the river edge" data-audio="Welcome to your French Quarter walk. Start at Café du Monde on Decatur Street near the Mississippi River. This riverfront edge explains why New Orleans became a trading city. Take in the scent of coffee and beignets, then look around at the movement of visitors, musicians, and carriage traffic. From here, walk toward Jackson Square.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Jackson_Square_New_Orleans.JPG" alt="Jackson Square near the opening stop of the French Quarter walk" width="1200" height="900" loading="lazy">
+              <figcaption>Start near Café du Monde and the Decatur riverfront.</figcaption>
+            </figure>
+            <div>
+              <h3>1. Café du Monde and the river edge</h3>
+              <div class="meta"><span class="tag">Start</span><span class="tag">Coffee break</span><span class="tag">5–10 min</span></div>
+              <p>Many self-guided routes begin by Café du Monde at 800 Decatur Street, and one guide lists it as the starting point for a free French Quarter walk. This opening stretch helps orient you between the Mississippi River, Jackson Square, and Decatur Street.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-1">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Cafe+du+Monde+800+Decatur+St+New+Orleans+LA+70116">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-2" data-title="Stop 2: Jackson Square" data-audio="You are now at Jackson Square, one of the visual anchors of the French Quarter. Notice the open plaza, the artists, and the view toward St. Louis Cathedral. This space connects religion, politics, tourism, and street performance in one compact block. Pause here for photos before you continue around the square.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Jackson_Square_New_Orleans.JPG" alt="Jackson Square with the Andrew Jackson statue and St. Louis Cathedral" width="1200" height="900" loading="lazy">
+              <figcaption>The square links the cathedral, museums, and riverfront.</figcaption>
+            </figure>
+            <div>
+              <h3>2. Jackson Square</h3>
+              <div class="meta"><span class="tag">Landmark</span><span class="tag">Photography</span><span class="tag">10 min</span></div>
+              <p>Commercial audio tours and visitor materials commonly use Jackson Square as a key start or central stop because it sits between St. Louis Cathedral and the Mississippi River. It is one of the most recognizable French Quarter landmarks.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-2">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Jackson+Square+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-3" data-title="Stop 3: St. Louis Cathedral, Cabildo, and Presbytère" data-audio="Face the cathedral and take a slow look at the trio of buildings before you. St. Louis Cathedral gives the square its skyline, while the Cabildo and Presbytère frame the plaza with layers of civic history. This is a good place to imagine the French, Spanish, Creole, and American eras overlapping in a single view.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Jackson_Square_New_Orleans.JPG" alt="St. Louis Cathedral and surrounding historic buildings at Jackson Square" width="1200" height="900" loading="lazy">
+              <figcaption>The cathedral precinct is the ceremonial heart of the Quarter.</figcaption>
+            </figure>
+            <div>
+              <h3>3. St. Louis Cathedral, Cabildo, and Presbytère</h3>
+              <div class="meta"><span class="tag">Historic core</span><span class="tag">Architecture</span><span class="tag">8 min</span></div>
+              <p>Paid audio tours of the Quarter specifically call out Jackson Square and St. Louis Cathedral as headline stops, which makes this a natural pause for your own self-guided version. Stay outside for a free visit, or step in if open and quiet.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-3">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=St+Louis+Cathedral+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-4" data-title="Stop 4: Pirate’s Alley and hidden courtyards" data-audio="Slip into Pirate’s Alley for a quieter mood. The French Quarter is not only balconies and bar signs; it is also narrow passages, shaded bricks, and interior courtyards hidden behind simple facades. Listen for the drop in street noise and notice how the Quarter changes block by block.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Streetlight_and_sign_in_the_French_Quarter_of_New_Orleans,_part_of_the_Louisiana_State_Museum.jpg" alt="Street sign on Chartres Street in the French Quarter" width="800" height="1071" loading="lazy">
+              <figcaption>Small passages and side streets show the Quarter’s quieter side.</figcaption>
+            </figure>
+            <div>
+              <h3>4. Pirate’s Alley and hidden courtyards</h3>
+              <div class="meta"><span class="tag">Quiet detour</span><span class="tag">Hidden gems</span><span class="tag">7 min</span></div>
+              <p>French Quarter attraction listings mention Pirate’s Alley and tucked-away courtyards as places where visitors can hear stories and see a different side of the neighborhood. This short detour adds atmosphere without extending the walk too much.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-4">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Pirates+Alley+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-5" data-title="Stop 5: Old Ursuline Convent" data-audio="Head toward Chartres Street and the Old Ursuline Convent. Official visitor material describes it as the oldest building in the Mississippi Valley, erected in 1745. Stand back from the facade and notice how different it feels from the brighter nightlife image many people have of Bourbon Street.">
+            <figure>
+              <img src="https://turuhi.com/resources/wp-content/uploads/2022/02/Visit-to-the-French-Quarter-in-New-Orleans-Turuhi-1200x900.jpg" alt="Historic French Quarter architecture with colorful facades and balconies" width="1200" height="900" loading="lazy">
+              <figcaption>Historic architecture is a major part of the Quarter’s appeal.</figcaption>
+            </figure>
+            <div>
+              <h3>5. Old Ursuline Convent</h3>
+              <div class="meta"><span class="tag">1745 building</span><span class="tag">History</span><span class="tag">10 min</span></div>
+              <p>The official self-guided French Quarter walk says the Old Ursuline Convent was erected in 1745 and calls it the oldest building in the Mississippi Valley. That makes it one of the most important historic stops on a short Quarter route.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-5">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Old+Ursuline+Convent+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-6" data-title="Stop 6: Royal Street balconies and galleries" data-audio="Move onto Royal Street and slow your pace. This corridor is often better for daytime strolling than Bourbon Street because you can focus on ironwork balconies, galleries, antique windows, and musicians without the same party energy. Watch the upper stories as much as the storefronts.">
+            <figure>
+              <img src="https://turuhi.com/resources/wp-content/uploads/2022/02/Visit-to-the-French-Quarter-in-New-Orleans-Turuhi.jpg" alt="Colorful French Quarter houses with balconies and shutters" width="1024" height="1024" loading="lazy">
+              <figcaption>Royal and nearby streets reward slow walking and upward glances.</figcaption>
+            </figure>
+            <div>
+              <h3>6. Royal Street balconies and galleries</h3>
+              <div class="meta"><span class="tag">Architecture</span><span class="tag">Street life</span><span class="tag">10 min</span></div>
+              <p>Several French Quarter walking guides emphasize that the neighborhood is more than Bourbon Street and highlight architecture, balconies, and slower side streets as part of the experience. Royal Street is a strong fit for that mood.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-6">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Royal+Street+New+Orleans+French+Quarter">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-7" data-title="Stop 7: Bourbon Street" data-audio="Now step onto Bourbon Street for contrast. Even in daylight, this street carries the loud public face of the French Quarter. Notice how quickly the tone shifts from galleries and courtyards to music venues, bars, and balcony culture. Take it in, but keep moving at your own pace.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Bourbon_Street_French_Quarter.jpg" alt="Bourbon Street in the French Quarter with balconies and pedestrians" width="1600" height="1200" loading="lazy">
+              <figcaption>Bourbon Street gives the route its most famous, busiest stretch.</figcaption>
+            </figure>
+            <div>
+              <h3>7. Bourbon Street</h3>
+              <div class="meta"><span class="tag">Iconic street</span><span class="tag">Busy area</span><span class="tag">8 min</span></div>
+              <p>Bourbon Street is repeatedly featured in French Quarter visitor guides because it is the neighborhood’s most famous nightlife corridor. During the day, it works best as a contrast point rather than the whole tour.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-7">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Bourbon+Street+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-8" data-title="Stop 8: Lafitte’s Blacksmith Shop Bar" data-audio="At the edge of Bourbon Street, stop at Lafitte’s Blacksmith Shop Bar. The official self-guided neighborhood walk includes it and calls it the oldest bar in America. Whether or not you go inside, the low-lit exterior and old masonry give this corner a distinct legend-filled feel.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/French_Quarter-865.JPG" alt="Historic building with wrought-iron balcony in the French Quarter" width="1200" height="804" loading="lazy">
+              <figcaption>Historic bar culture is part of the Quarter’s layered identity.</figcaption>
+            </figure>
+            <div>
+              <h3>8. Lafitte’s Blacksmith Shop Bar</h3>
+              <div class="meta"><span class="tag">Historic bar</span><span class="tag">Legend stop</span><span class="tag">10 min</span></div>
+              <p>The official tourism walk includes Lafitte’s Blacksmith Shop Bar and describes it as the oldest bar in America. Another local self-guided route also uses it as the endpoint of a compact free walk.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-8">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Lafitte%27s+Blacksmith+Shop+Bar+941+Bourbon+St+New+Orleans+LA+70116">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-9" data-title="Stop 9: New Orleans Historic Voodoo Museum area" data-audio="As you near the Historic Voodoo Museum area, remember that the French Quarter is shaped by multiple belief systems and storytelling traditions. This stop is less about a single facade and more about the layered cultural memory of the neighborhood. Keep the mood respectful and curious.">
+            <figure>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Streetlight_and_sign_in_the_French_Quarter_of_New_Orleans,_part_of_the_Louisiana_State_Museum.jpg" alt="French Quarter street sign and lamp suggesting the intimate scale of side streets" width="800" height="1071" loading="lazy">
+              <figcaption>Cultural history in the Quarter often lives in small spaces and stories.</figcaption>
+            </figure>
+            <div>
+              <h3>9. New Orleans Historic Voodoo Museum area</h3>
+              <div class="meta"><span class="tag">Culture</span><span class="tag">Optional visit</span><span class="tag">8 min</span></div>
+              <p>The city’s self-guided French Quarter itinerary specifically includes the New Orleans Historic Voodoo Museum after Lafitte’s Blacksmith Shop Bar. That makes it an easy optional final cultural stop.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-9">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=New+Orleans+Historic+Voodoo+Museum">Map pin</a></div>
+            </div>
+          </article>
+
+          <article class="stop" id="stop-10" data-title="Stop 10: French Market finale" data-audio="Finish back toward the French Market if you want a softer ending with snacks, souvenirs, and people watching. The official neighborhood walk begins here, so ending here also closes the loop neatly. You’ve now seen the Quarter as a riverfront district, ceremonial square, architectural neighborhood, nightlife corridor, and living cultural stage.">
+            <figure>
+              <img src="https://turuhi.com/resources/wp-content/uploads/2022/02/Visit-to-the-French-Quarter-in-New-Orleans-Turuhi-1200x1200.jpg" alt="Colorful historic homes in the French Quarter under large trees" width="1200" height="1200" loading="lazy">
+              <figcaption>The French Quarter rewards wandering even after the formal route ends.</figcaption>
+            </figure>
+            <div>
+              <h3>10. French Market finale</h3>
+              <div class="meta"><span class="tag">Souvenirs</span><span class="tag">Flexible ending</span><span class="tag">10 min</span></div>
+              <p>The official self-guided French Quarter tour begins at the French Market, describing it as an open-air market with a long role in the area’s trade and development. Ending there works well if you want food, shade, and an easy transition to the riverfront.</p>
+              <div class="actions"><button class="btn btn-secondary play-stop" data-stop="stop-10">Play audio</button><a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=French+Market+New+Orleans">Map pin</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container routebox">
+        <div class="eyebrow">Practical notes</div>
+        <h2>Use this route comfortably</h2>
+        <p class="lede">The official New Orleans visitor safety statement says travelers should move in groups, avoid walking alone on unlit streets at night, watch smartphones, and use a taxi or rideshare if intoxicated. It also notes that Downtown SafeWalk escorts are available within the Downtown Development District from 6 a.m. to 10 p.m. by calling or texting 504-415-1730 with advance notice.</p>
+        <p class="tiny">Tip: do this walk in daylight, pause in shaded spots, and use the stop-by-stop audio buttons if you prefer to hear only the section in front of you.</p>
+      </div>
+    </section>
+
+    <section id="player">
+      <div class="container">
+        <div class="player" aria-live="polite">
+          <div>
+            <div class="eyebrow">Audio player</div>
+            <h3 id="now-playing">Full tour not playing yet</h3>
+            <p class="tiny" id="player-status">Choose full tour or any stop. Audio uses your browser’s built-in voice, so the exact voice depends on your device.</p>
+          </div>
+          <div class="player-controls">
+            <button id="play-full">Play full tour</button>
+            <button id="pause-audio">Pause</button>
+            <button id="resume-audio">Resume</button>
+            <button id="stop-audio">Stop</button>
+            <select id="voice-select" class="select" aria-label="Choose voice"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>This page is designed for on-foot use with free narration, photos, and direct map links. Sources for route structure, landmarks, and safety guidance are embedded below in the page notes.</p>
+      <p class="tiny">Sources: New Orleans & Company self-guided French Quarter walk; Visitor Safety Statement updated June 2, 2026; local self-guided route summaries.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    });
+
+    const synth = window.speechSynthesis;
+    const voiceSelect = document.getElementById('voice-select');
+    const nowPlaying = document.getElementById('now-playing');
+    const playerStatus = document.getElementById('player-status');
+    const stopEls = [...document.querySelectorAll('.stop')];
+    let voices = [];
+    let activeUtterances = [];
+    let isPaused = false;
+
+    function populateVoices() {
+      voices = synth.getVoices();
+      voiceSelect.innerHTML = '';
+      voices.forEach((voice, index) => {
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+      const englishIndex = voices.findIndex(v => v.lang.toLowerCase().startsWith('en'));
+      if (englishIndex >= 0) voiceSelect.value = englishIndex;
+    }
+    populateVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = populateVoices;
+
+    function stopAllAudio() {
+      synth.cancel();
+      activeUtterances = [];
+      isPaused = false;
+      playerStatus.textContent = 'Audio stopped.';
+    }
+
+    function speakTexts(title, texts) {
+      stopAllAudio();
+      nowPlaying.textContent = title;
+      playerStatus.textContent = 'Playing audio narration.';
+      texts.forEach((text, idx) => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voice = voices[voiceSelect.value] || voices.find(v => v.lang.toLowerCase().startsWith('en'));
+        if (voice) utterance.voice = voice;
+        utterance.rate = 0.98;
+        utterance.pitch = 1;
+        if (idx === texts.length - 1) utterance.onend = () => { playerStatus.textContent = 'Audio finished.'; };
+        activeUtterances.push(utterance);
+        synth.speak(utterance);
+      });
+    }
+
+    document.getElementById('play-full').addEventListener('click', () => {
+      const fullTexts = stopEls.map(el => el.dataset.audio);
+      speakTexts('Full French Quarter tour', fullTexts);
+    });
+    document.getElementById('pause-audio').addEventListener('click', () => { if (synth.speaking && !synth.paused) { synth.pause(); isPaused = true; playerStatus.textContent = 'Audio paused.'; } });
+    document.getElementById('resume-audio').addEventListener('click', () => { if (isPaused) { synth.resume(); isPaused = false; playerStatus.textContent = 'Audio resumed.'; } });
+    document.getElementById('stop-audio').addEventListener('click', stopAllAudio);
+    document.querySelectorAll('.play-stop').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const stop = document.getElementById(btn.dataset.stop);
+        speakTexts(stop.dataset.title, [stop.dataset.audio]);
+      });
+    });
+  </script>
+</body>
+</html>
